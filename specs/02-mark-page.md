@@ -28,9 +28,30 @@ Take a photo of a student's answer page plus the teacher's marking guide. Produc
    Format: `{ "1": 3, "2": 2.5, ... }`. Print the AI mark, the teacher mark and the difference per question, plus the mean absolute difference. This is the start of our accuracy test.
 7. Print tokens and cost for both calls together.
 
+## Marking policy (added Dec 11)
+Teachers differ. Some give 0 for a wrong question, others mark the logic and take a few marks off. The policy is a setting chosen by the school or teacher, not something the AI decides.
+
+- Files: `policies/strict.md` and `policies/lenient.md` (write both, as plain English rules the prompt includes as-is).
+- CLI flag: `--policy strict|lenient` (default `strict`).
+- Rules to encode:
+  | Case | strict | lenient |
+  |---|---|---|
+  | Wrong question (copied a different number or equation) | 0 for that question | mark the method as if it were the question, minus 2 |
+  | Sign or arithmetic slip | lose that step's mark, follow-through for the rest | minus 1, follow-through for the rest |
+  | Unfinished (stopped before the final answer) | lose the accuracy (A) marks | lose the accuracy (A) marks |
+  | Wrong final answer, correct method | method (M) marks only | method (M) marks only |
+- Add `deductions: [ { type: "wrong_question" | "sign_error" | "arithmetic_error" | "unfinished" | "missing_point" | "other", marks, note } ]` to each question in the output, so the teacher sees exactly why marks were lost.
+- The AI must detect a wrong question itself: compare what the student worked on with the question paper. So pass the question paper too (third input: `--paper test-kit/ss1_maths_paper.md`).
+- A wrong question always sets `needs_review: true`.
+
+Updated run commands:
+`npm run mark -- photos/IMG_1767.HEIC test-kit/ss1_maths_marking_guide.md --paper test-kit/ss1_maths_paper.md --policy lenient --compare test-kit/reference/IMG_1767_lenient.json`
+Run each page with both policies.
+
 ## Done when
 - [ ] Works on IMG_1766 with the Basic Science guide
 - [ ] Works on a maths page with `test-kit/ss1_maths_marking_guide.md`, method marks included
 - [ ] The Q6 "energy" insertion case (ambiguous placement) comes back flagged rather than guessed
 - [ ] The comparison mode works
+- [ ] Both policies work, and the maths page flags Q1 and Q4 as wrong question and Q4's sign error
 - [ ] Committed and pushed. Kacy told the commands.
