@@ -1,6 +1,6 @@
 # Spec 02: Mark a page against the teacher's guide
 
-Status: todo
+Status: done
 
 ## Goal
 Take a photo of a student's answer page plus the teacher's marking guide. Produce a mark for each question with a reason, a one-line "next step" for the student, and a clear list of what the teacher must check. The teacher's guide is the source of truth. The AI assists and the teacher decides.
@@ -49,9 +49,9 @@ Updated run commands:
 Run each page with both policies.
 
 ## Done when
-- [ ] Works on IMG_1766 with the Basic Science guide
-- [ ] Works on a maths page with `test-kit/ss1_maths_marking_guide.md`, method marks included
-- [ ] The Q6 "energy" insertion case (ambiguous placement) comes back flagged rather than guessed
-- [ ] The comparison mode works
-- [ ] Both policies work, and the maths page flags Q1 and Q4 as wrong question and Q4's sign error
-- [ ] Committed and pushed. Kacy told the commands.
+- [x] Works on IMG_1766 with the Basic Science guide
+- [x] Works on a maths page with `test-kit/ss1_maths_marking_guide.md`, method marks included
+- [x] The Q6 "energy" insertion case (ambiguous placement) comes back flagged rather than guessed
+- [x] The comparison mode works
+- [x] Both policies work, and the maths page flags Q1 and Q4 as wrong question and Q4's sign error
+- [x] Committed and pushed. Kacy told the commands.
