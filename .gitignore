@@ -1,0 +1,5 @@
+node_modules/
+photos/
+out/
+.env*
+.DS_Store
