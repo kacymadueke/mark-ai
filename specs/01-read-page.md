@@ -1,6 +1,6 @@
 # Spec 01: Read a handwritten page
 
-Status: todo
+Status: done
 
 ## Goal
 Given a photo of a handwritten answer page, get an accurate transcription, split by question, with unclear words flagged. Marking comes in spec 02. If reading is wrong, marking will be wrong, so this step has to be solid first.
@@ -25,8 +25,8 @@ Given a photo of a handwritten answer page, get an accurate transcription, split
 6. A short `README.md` covering setup (`ant auth login`, `npm install`) and how to run it.
 
 ## Done when
-- [ ] `npm run read -- photos/page1.jpg` works on a real iPhone photo of handwriting
-- [ ] HEIC photos work
-- [ ] Unclear words come back flagged rather than silently guessed
-- [ ] Nothing in `photos/` or `out/` is committed
-- [ ] Kacy has been told the commands and what they do
+- [x] `npm run read -- photos/page1.jpg` works on a real iPhone photo of handwriting
+- [x] HEIC photos work
+- [x] Unclear words come back flagged rather than silently guessed
+- [x] Nothing in `photos/` or `out/` is committed
+- [x] Kacy has been told the commands and what they do
