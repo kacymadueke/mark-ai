@@ -8,3 +8,12 @@ Follow the marking guide exactly. Students must answer the question that was act
 - **Wrong final answer, correct method.** Award method (M) marks only. Lose the accuracy (A) marks. No `wrong_question` deduction unless the student answered a different question.
 
 For non-maths questions, follow the guide points. Award marks for points met in the student's own words. Do not penalise spelling unless the guide says to or the misspelling makes the word ambiguous.
+
+## Accounting (applies to every question)
+- `awarded = max_marks - sum(deductions.marks)`. Every lost mark appears exactly once in `deductions`, and nothing is counted twice.
+- A blank answer gets one `missing_point` deduction equal to `max_marks`.
+- Never go below 0.
+
+## Worked examples (SS1 maths guide)
+- Q4 (6 marks): the student solved a different equation. Deductions: wrong_question 6. Awarded **0**.
+- Q5 (6 marks): only √8 = 2√2 is right; √50 and √18 were simplified wrongly and the working is unfinished. Deductions: √50 step 1 + √18 step 1 + combine 1 + unfinished A2. Awarded 6 - 5 = **1**.
