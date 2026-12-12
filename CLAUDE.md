@@ -15,7 +15,8 @@ The goal is a working demo for a pitch to a Lagos school in January. Keep it sma
 
 ## Stack
 - TypeScript, Node 20+, ES modules. Run scripts with `tsx`.
-- Claude API through `@anthropic-ai/sdk`. The client is `new Anthropic()` with no key in code, so it picks up Kacy's `ant auth login` sign-in.
+- Claude API through `@anthropic-ai/sdk`. Mark's own API calls use a dedicated key in `.env.local` (`ANTHROPIC_API_KEY`, gitignored, written by Kacy only). Next.js loads it automatically; CLI scripts load it with `tsx --env-file=.env.local`. Don't use the `ant auth login` profile: it makes Claude Code itself bill the Console account.
+- Never read, print, log or commit `.env.local` or any key.
 - Development model: `claude-opus-5-5`. We'll test cheaper ones (`claude-sonnet-5-5`, `claude-haiku-5-5`) later for cost.
 - Check the current SDK docs (github.com/anthropics/anthropic-sdk-typescript) rather than guessing API shapes.
 - A web UI comes later (spec TBD). For now, CLI scripts only.
