@@ -9,9 +9,11 @@ Rules for building are in `CLAUDE.md`. Work items are in `specs/`.
 One-time:
 
 ```
-ant auth login     # sign in to Anthropic
-npm install        # install deps
+npm install                                   # install deps
+echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env.local   # Kacy writes this; gitignored
 ```
+
+Next.js loads `.env.local` automatically. The CLI scripts (`npm run read`, `npm run mark`) load it via `tsx --env-file=.env.local`.
 
 ## Read a handwritten page (spec 01)
 

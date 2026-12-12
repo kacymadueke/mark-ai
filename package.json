@@ -7,9 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seed": "tsx src/scripts/seed.ts",
-    "read": "tsx src/read-page.ts",
-    "mark": "tsx src/mark-page.ts"
+    "seed": "tsx --env-file=.env.local src/scripts/seed.ts",
+    "read": "tsx --env-file=.env.local src/read-page.ts",
+    "mark": "tsx --env-file=.env.local src/mark-page.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
