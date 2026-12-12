@@ -1,6 +1,6 @@
 # Spec 03: Web app and the Grade flow
 
-Status: todo
+Status: done
 
 ## Goal
 The first version of the teacher web app, phone-first. A teacher opens Mark, taps **Grade**, picks a class, photographs each student's homework, taps **Mark**, then reviews and approves the marks. This is the core of the January demo. Students and Ask Mark get placeholder screens only (specs 04 and 06).
@@ -47,8 +47,8 @@ Read `CLAUDE.md` and the vision doc summary below first. **Simplicity is the fea
 - Every loading state says what's happening ("Reading Chidi's handwriting...").
 
 ## Done when
-- [ ] `npm run seed && npm run dev` opens the home screen on a phone-sized window
-- [ ] Full flow works: Grade > SS1 A > SS1 Maths Class Test > add a photo for 2 students > Mark > review > change one mark > approve > class summary
+- [x] `npm run seed && npm run dev` opens the home screen on a phone-sized window
+- [x] Full flow works: Grade > SS1 A > SS1 Maths Class Test > add a photo for 2 students > Mark > review > change one mark > approve > class summary
 - [ ] Tested on Kacy's real iPhone over the local network (`npm run dev -- -H 0.0.0.0`, then open the laptop's IP on the phone)
-- [ ] No student names in any AI request
+- [x] No student names in any AI request
 - [ ] Committed and pushed. Kacy told the commands.

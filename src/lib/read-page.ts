@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync } from "node:fs";
 import type { PreparedImage } from "./image.ts";
 
-export const MODEL = "claude-opus-5-5";
+export const MODEL = process.env.MARK_MODEL ?? "claude-opus-5-5";
 export const INPUT_USD_PER_MTOK = 4;
 export const OUTPUT_USD_PER_MTOK = 20;
 

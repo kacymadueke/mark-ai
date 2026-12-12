@@ -47,3 +47,24 @@ npm run mark -- photos/IMG_1767.HEIC test-kit/ss1_maths_marking_guide.md \
 - `--compare <file>` compares AI marks to a teacher's JSON of the form `{ "1": 3, "2": 2.5, ... }` and prints the per-question diff plus the mean absolute difference.
 - Marks are saved to `out/<photo>.marks.<policy>.json` and printed in the terminal with a summary table, details, items needing review, and the combined token cost.
 
+## Web app (spec 03)
+
+```
+npm run seed       # one-time: fills data/mark.db with Greenfield College
+npm run dev        # start the app at http://localhost:3000
+```
+
+- Opens on the laptop as Mr. Ajayi (no login in demo). Three big buttons: **Grade**, **Students**, **Ask Mark**. Grade is the only one wired up; the others are placeholders.
+- The Grade flow: pick a class → pick an assessment (or add a new one) → tap each student to photograph their script → tap **Mark N scripts** → review each student's marks (adjust with +/−, then **Approve**) → see the class summary.
+- Everything lives in this repo. Photos go to `data/uploads/` and the SQLite file to `data/mark.db`. Both are gitignored.
+- The marking model comes from `MARK_MODEL` (default `claude-opus-5-5`). To try a cheaper model: `MARK_MODEL=claude-haiku-5-5 npm run dev`.
+- To wipe the demo data and reseed: `npm run seed -- --force`.
+
+### Test it on your phone
+
+```
+npm run dev -- -H 0.0.0.0        # allow the laptop to accept connections from the LAN
+```
+
+Then open `http://<laptop-ip>:3000` on the phone (same Wi‑Fi). The camera button goes straight to the phone's camera.
+
